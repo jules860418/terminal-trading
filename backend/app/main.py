@@ -7,7 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from .config import get_settings
 from .db import init_db
-from .routers import fundamentals, macro, market, news, portfolio, research, watchlists
+from .routers import fundamentals, macro, market, news, options, portfolio, research, watchlists
 
 logging.basicConfig(level=logging.INFO)
 
@@ -30,11 +30,6 @@ async def _unexpected(request: Request, exc: Exception):
 @app.on_event("startup")
 def _startup() -> None:
     init_db()
-
-
-@app.get("/api/health")
-def health():
-    return {"ok": True}
 
 
 @app.get("/api/status")
@@ -60,3 +55,4 @@ app.include_router(fundamentals.router)
 app.include_router(macro.router)
 app.include_router(news.router)
 app.include_router(research.router)
+app.include_router(options.router)

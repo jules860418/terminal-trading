@@ -48,7 +48,7 @@ CATALOG: list[dict] = [
      "desc": "Indice de production industrielle (Fed), glissement annuel."},
     {"id": "GACDFSA066MSFRBPHI", "label": "Philly Fed : activité manufacturière", "group": "Croissance et activité", "freq": "M", "tf": "level", "unit": "pts", "chg": "pt",
      "desc": "Indice de diffusion (> 0 = expansion). Alternative gratuite aux PMI, voir note."},
-    {"id": "GACDISA066MSFRBNY", "label": "Empire State : activité manufacturière", "group": "Croissance et activité", "freq": "M", "tf": "level", "unit": "pts", "chg": "pt",
+    {"id": "GACDINA066MSFRBNY", "label": "Empire State : activité manufacturière", "group": "Croissance et activité", "freq": "M", "tf": "level", "unit": "pts", "chg": "pt",
      "desc": "Enquête de la Fed de New York (> 0 = expansion)."},
     # Emploi
     {"id": "UNRATE", "label": "Taux de chômage US", "group": "Emploi", "freq": "M", "tf": "level", "unit": "%", "chg": "pt",

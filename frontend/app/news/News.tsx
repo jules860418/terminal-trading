@@ -1,11 +1,35 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { api } from "@/lib/api";
 import { usePolling } from "@/lib/usePolling";
 import { fmtChange, fmtPrice, tone } from "@/lib/format";
 import RefreshInfo from "@/components/RefreshInfo";
+import Explain from "@/components/Explain";
+import { ConsensusMini, UpgradesTable, type ConsResp, type Upgrade } from "@/components/ConsensusPanels";
 import type { DataStatus } from "@/lib/types";
+
+/** Avis des analystes : consensus du ticker choisi, sinon fil des derniers changements d'avis sur les grandes capitalisations. */
+function StreetPanel({ sym }: { sym: string }) {
+  const cons = usePolling<ConsResp>(sym ? `/api/consensus/${encodeURIComponent(sym)}` : null, 30 * 60_000);
+  const street = usePolling<{ items: Upgrade[]; note: string }>(sym ? null : "/api/consensus/street?days=7", 30 * 60_000);
+  return (
+    <div className="panel" style={{ marginBottom: 12 }}>
+      <div className="panel-head">{sym ? `Avis & consensus des analystes · ${sym}` : "Derniers avis des analystes (7 j)"}
+        <span className="right"><Link className="btn" href={sym ? `/consensus?symbol=${encodeURIComponent(sym)}` : "/consensus"}>Détail →</Link></span>
+      </div>
+      {sym && cons.error && <div className="notice err" style={{ margin: 8 }}>{cons.error}</div>}
+      {sym && !cons.data && !cons.error && <div className="empty"><span className="spinner" /></div>}
+      {sym && cons.data && <ConsensusMini c={cons.data} />}
+      {!sym && street.error && <div className="notice err" style={{ margin: 8 }}>{street.error}</div>}
+      {!sym && !street.data && !street.error && <div className="empty"><span className="spinner" /></div>}
+      {!sym && street.data && <div style={{ maxHeight: 300, overflow: "auto" }}><UpgradesTable items={street.data.items} showSymbol max={30} /></div>}
+      <Explain id="news-street" title="Pourquoi regarder les avis à côté des news">
+        <p>Une news dit <b>ce qui s&apos;est passé</b> ; les analystes disent <b>ce qu&apos;ils en pensent</b> pour la suite (note, objectif de cours). Quand une bonne nouvelle s&apos;accompagne de relèvements d&apos;objectifs, le mouvement a plus de chances de durer. Ce sont des opinions : elles divergent souvent et se trompent régulièrement.</p>
+      </Explain>
+    </div>
+  );
+}
 
 interface Item { id: string; title: string; link: string; published: string | null; summary: string; source: string; category: string }
 interface FeedStatus { source: string; category: string; ok: boolean; error: string | null; fetched_at: string | null; stale: boolean; count: number }
@@ -105,6 +129,11 @@ export default function News() {
   const [aErr, setAErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [q, setQ] = useState("");
+  useEffect(() => {
+    // Lien direct /news?symbol=XXX (depuis Consensus, Options…)
+    const s = new URLSearchParams(window.location.search).get("symbol");
+    if (s) { setSym(s.toUpperCase()); setSymInput(s.toUpperCase()); }
+  }, []);
 
   const run = async (it: Item, force = false) => {
     setSel(it); setAnalysis(null); setAErr(null); setBusy(true);
@@ -151,11 +180,16 @@ export default function News() {
             ))}
           </div>
           {data && <div className="foot-note">{data.note}</div>}
+          <Explain id="news-list" title="Comment lire les news">
+            <p>Les catégories <b>Marchés</b>, <b>Macro</b> et <b>Entreprises</b> rapportent des faits. La catégorie <b>Analyses &amp; opinions</b> (Seeking Alpha, Investing.com, Calculated Risk…) donne des avis d&apos;auteurs : utiles pour comprendre les arguments haussiers et baissiers, mais ce ne sont que des points de vue.</p>
+            <p>Réflexe de pro : se demander si la nouvelle était <b>attendue</b> (déjà dans les prix) ou si c&apos;est une <b>surprise</b>. Compare avec le consensus (panneau des analystes) et le calendrier économique.</p>
+          </Explain>
         </div>
         <div style={{ position: "sticky", top: 0 }}>
+          <StreetPanel sym={sym} />
           <div className="panel">
             <div className="panel-head">Analyse IA {sel && <span className="right dim" style={{ maxWidth: 380, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{sel.title}</span>}</div>
-            {!sel && <div className="empty">Choisis un article puis « Analyser avec l'IA ». L'analyse utilise uniquement le texte de l'article ; les cours affichés viennent de Yahoo.</div>}
+            {!sel && <div className="empty">Choisis un article puis « Analyser avec l'IA ». L'analyse utilise uniquement le texte de l'article ; les cours affichés viennent de Yahoo. (Nécessite une clé API Claude dans backend\.env.)</div>}
             {busy && <div className="empty"><span className="spinner" /> Lecture de l'article et analyse en cours (10 à 40 s)…</div>}
             {aErr && <div className="notice err" style={{ margin: 12 }}>{aErr}</div>}
             {analysis && <AnalysisView a={analysis} onRedo={() => sel && run(sel, true)} />}

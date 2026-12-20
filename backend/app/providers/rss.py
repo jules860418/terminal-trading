@@ -33,7 +33,14 @@ FEEDS: list[tuple[str, str, str]] = [
     ("Technologie", "CNBC Technology", "https://www.cnbc.com/id/19854910/device/rss/rss.html"),
     ("Énergie & matières premières", "CNBC Energy", "https://www.cnbc.com/id/19836768/device/rss/rss.html"),
     ("Crypto", "CoinDesk", "https://www.coindesk.com/arc/outboundfeeds/rss/"),
-    ("France & Europe", "Google Actualités (Bourse, FR)", "https://news.google.com/rss/search?q=bourse+OR+CAC+40&hl=fr&gl=FR&ceid=FR:fr"),
+    ("Analyses & opinions", "Seeking Alpha (sélection)", "https://seekingalpha.com/tag/editors-picks.xml"),
+    ("Analyses & opinions", "Investing.com Analyses", "https://www.investing.com/rss/121899.rss"),
+    ("Analyses & opinions", "Investing.com Opinions actions", "https://www.investing.com/rss/302.rss"),
+    ("Analyses & opinions", "Calculated Risk (macro US)", "https://www.calculatedriskblog.com/feeds/posts/default?alt=rss"),
+    ("Analyses & opinions", "Abnormal Returns (revue de presse)", "https://abnormalreturns.com/feed/"),
+    ("Marchés", "Financial Times Markets", "https://www.ft.com/markets?format=rss"),
+    ("France & Europe", "Les Echos Finance & Marchés", "https://services.lesechos.fr/rss/les-echos-finance-marches.xml"),
+    ("France & Europe", "Google Actualités (Bourse, FR)","https://news.google.com/rss/search?q=bourse+OR+CAC+40&hl=fr&gl=FR&ceid=FR:fr"),
 ]
 CATEGORIES = list(dict.fromkeys(c for c, _, _ in FEEDS))
 

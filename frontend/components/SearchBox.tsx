@@ -43,13 +43,31 @@ export default function SearchBox() {
     router.push(`/chart?symbol=${encodeURIComponent(symbol)}`);
   };
 
+  /** Commandes façon terminal : « NVDA OMON », « OMON NVDA », « ECO », « ANR AAPL », « CN TSLA » (Entrée = GO). */
+  const command = (raw: string): boolean => {
+    const words = raw.trim().toUpperCase().split(/\s+/);
+    const CMDS: Record<string, (s?: string) => string> = {
+      OMON: (s) => `/options?symbol=${s || "SPY"}`, OVDV: (s) => `/options?symbol=${s || "SPY"}`, OPT: (s) => `/options?symbol=${s || "SPY"}`,
+      ANR: (s) => `/consensus${s ? `?symbol=${s}` : ""}`, EE: (s) => `/consensus${s ? `?symbol=${s}` : ""}`,
+      CN: (s) => `/news${s ? `?symbol=${s}` : ""}`, NEWS: (s) => `/news${s ? `?symbol=${s}` : ""}`,
+      ECO: () => "/calendar", WECO: () => "/calendar", GP: (s) => `/chart?symbol=${s || "SPY"}`, DES: (s) => `/fundamentals?symbol=${s || "AAPL"}`,
+      FA: (s) => `/fundamentals?symbol=${s || "AAPL"}`, ECST: () => "/macro", VOL: () => "/options",
+    };
+    const ci = words.findIndex((w) => w in CMDS);
+    if (ci < 0) return false;
+    const sym = words.filter((_, i) => i !== ci && words[i] !== "GO" && words[i] !== "<GO>")[0];
+    setOpen(false); setQ("");
+    router.push(CMDS[words[ci]](sym ? encodeURIComponent(sym) : undefined));
+    return true;
+  };
+
   return (
     <div className="search">
       <span className="icon">⌕</span>
       <input
         ref={inputRef}
         value={q}
-        placeholder="Rechercher un ticker ou une entreprise  ( / )"
+        placeholder="Ticker ou commande : NVDA OMON · ECO · ANR AAPL · CN TSLA  ( / )"
         onChange={(e) => setQ(e.target.value)}
         onFocus={() => res.length && setOpen(true)}
         onBlur={() => setTimeout(() => setOpen(false), 150)}
@@ -57,6 +75,7 @@ export default function SearchBox() {
           if (e.key === "ArrowDown") { e.preventDefault(); setSel((s) => Math.min(s + 1, res.length - 1)); }
           if (e.key === "ArrowUp") { e.preventDefault(); setSel((s) => Math.max(s - 1, 0)); }
           if (e.key === "Enter") {
+            if (command(q)) return;
             if (res[sel]) go(res[sel].symbol);
             else if (q.trim()) go(q.trim().toUpperCase());
           }

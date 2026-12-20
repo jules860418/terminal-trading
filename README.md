@@ -14,6 +14,16 @@ Prérequis : [Python 3.11+](https://www.python.org/downloads/) (cocher « Add to
 
 Sans aucune clé, l'application fonctionne déjà avec Yahoo Finance et l'export CSV public de FRED.
 
+## Application de bureau (Windows)
+
+Raccourci « Terminal Trading » sur le Bureau et dans le menu Démarrer : il ouvre une fenêtre dédiée, démarre le serveur Python et l'interface, et les arrête à la fermeture (`desktop/`, Electron). Après une modification de l'interface, le premier lancement recompile (1 à 3 min). Journal : `desktop/launcher.log`. F5 recharge, F11 plein écran, F12 outils.
+
+Installation sur un autre PC : lancer `start.bat` une fois, puis `cd desktop`, `npm install`, et `powershell -ExecutionPolicy Bypass -File desktop\install-shortcut.ps1`.
+
+## Sur iPhone
+
+Lancer le raccourci « Terminal Trading (accès iPhone) » : la barre de titre affiche l'adresse (ex. `http://192.168.1.29:3000`). Sur l'iPhone, connecté au même Wi-Fi, ouvrir cette adresse dans Safari, puis Partager → « Sur l'écran d'accueil ». Le PC doit rester allumé avec l'appli ouverte. Hors de chez soi : installer Tailscale sur le PC et l'iPhone, puis utiliser l'adresse Tailscale du PC.
+
 ## Modules
 
 | Module | État | Sources |
@@ -26,6 +36,13 @@ Sans aucune clé, l'application fonctionne déjà avec Yahoo Finance et l'export
 | Macroéconomie | ✅ | FRED (inflation, PIB, emploi, Fed, BCE, courbe des taux) ; Yahoo pour les relations marché. PMI : enquêtes régionales de la Fed en remplacement (PMI propriétaires) |
 | News | ✅ | Flux RSS publics (CNBC, MarketWatch, Fed, BCE, SEC, CoinDesk, Google Actualités, Yahoo par ticker) ; analyse IA via l'API Claude (clé requise) |
 | Assistant IA | ✅ | API Claude (outils internes du terminal : cotations, technique, SEC, FRED, news, portefeuilles) ; contrôle automatique des chiffres |
+| Options & volatilité (OMON) | ✅ | Yahoo Finance (chaînes d'options différées ~15 min) ; surfaces 3D de volatilité implicite et d'open interest, flux inhabituel (volume > OI), put/call, max pain, gamma des teneurs de marché (Black-Scholes, estimation), VIX/VVIX/SKEW/MOVE/OVX/GVZ |
+| Calendrier économique (ECO) | ✅ | Yahoo Finance (dates, précédent, réalisé, 4 semaines) + ForexFactory (consensus et importance, semaine en cours) + calendrier FOMC 2027 de la Fed ; réactions typiques par type d'annonce ; mouvement implicite des options SPY ; calendrier des résultats (BPA attendu vs publié) |
+| Consensus analystes (ANR) | ✅ | Yahoo Finance : recommandations, objectifs de cours, estimations et révisions de BPA, surprises, avis des banques (relèvements/abaissements) ; aussi dans News |
+
+## Thème et commandes
+
+Thème « Bloomberg » par défaut (noir/orange, bandeau défilant des cours) ; les autres thèmes restent dans le sélecteur. La barre de recherche accepte des commandes : `NVDA OMON` (options), `ECO` (calendrier), `ANR AAPL` (consensus), `CN TSLA` (news), `GP SPY` (graphique), `DES MSFT` (fondamentaux). Chaque graphique a un encadré « Comment lire ce graphique » (repliable, mémorisé).
 
 ## Principes
 

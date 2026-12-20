@@ -7,6 +7,8 @@ const nextConfig = {
   reactStrictMode: true,
   // "standalone" : version autonome utilisée pour la mise en ligne (Dockerfile). Sans effet sur start.bat.
   output: "standalone",
+  // Dossier de compilation séparé possible (tests en parallèle de l'appli ouverte, sans corrompre .next)
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   async rewrites() {
     return [{ source: "/api/:path*", destination: `${BACKEND}/api/:path*` }];
   },

@@ -11,3 +11,8 @@ backend/data/
 frontend/node_modules/
 frontend/.next/
 frontend/tsconfig.tsbuildinfo
+# Desktop
+desktop/node_modules/
+desktop/launcher.log
+frontend/.next-*/
+frontend/public/_ref/

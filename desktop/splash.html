@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; height: 100%; background: #0b0e14; color: #d6dde8;
+    font-family: "Segoe UI", system-ui, sans-serif; -webkit-app-region: drag; user-select: none; }
+  .wrap { height: 100%; display: flex; flex-direction: column; justify-content: center; padding: 0 36px; box-sizing: border-box;
+    border: 1px solid #1f2633; }
+  h1 { font-size: 20px; font-weight: 600; margin: 0 0 4px; letter-spacing: .5px; }
+  h1 span { color: #f5a623; }
+  .sub { font-size: 12px; color: #7a8599; margin-bottom: 28px; }
+  .bar { height: 3px; background: #1f2633; overflow: hidden; border-radius: 2px; }
+  .bar i { display: block; height: 100%; width: 35%; background: #f5a623; animation: slide 1.2s ease-in-out infinite; }
+  @keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(290%); } }
+  #status { font-size: 12px; color: #9aa4b5; margin-top: 12px; min-height: 32px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1><span>▮</span> Terminal Trading</h1>
+  <div class="sub">Terminal d'analyse des marchés financiers</div>
+  <div class="bar"><i></i></div>
+  <div id="status">Démarrage...</div>
+</div>
+<script>function setStatus(t) { document.getElementById("status").textContent = t; }</script>
+</body>
+</html>

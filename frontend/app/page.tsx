@@ -4,6 +4,8 @@ import type { OverviewResponse, SectorsResponse } from "@/lib/types";
 import QuoteTable from "@/components/QuoteTable";
 import SectorHeatmap from "@/components/SectorHeatmap";
 import RefreshInfo from "@/components/RefreshInfo";
+import Explain from "@/components/Explain";
+import Link from "next/link";
 
 export default function MarketOverview() {
   const ov = usePolling<OverviewResponse>("/api/market/overview", 60_000);
@@ -39,7 +41,16 @@ export default function MarketOverview() {
           {sec.data && <SectorHeatmap items={sec.data.items} />}
         </div>
         {sec.data && <div className="foot-note">{sec.data.note}</div>}
+        <Explain id="home-heatmap">
+          <p>Chaque case est un secteur de l&apos;économie américaine (via son ETF). <b>Vert</b> = il monte aujourd&apos;hui, <b>rouge</b> = il baisse ; plus la couleur est vive, plus le mouvement est fort.</p>
+          <p>Lecture de pro : si la <b>technologie</b> et la <b>consommation discrétionnaire</b> mènent, le marché prend du risque (« risk-on »). Si ce sont les <b>services aux collectivités</b>, la <b>santé</b> et la <b>consommation de base</b> (secteurs défensifs), les investisseurs se protègent (« risk-off »). Les <b>financières</b> montent souvent quand les taux longs montent.</p>
+        </Explain>
       </section>
+      <div className="cols cols-3" style={{ marginTop: 6 }}>
+        <Link href="/options" className="panel" style={{ padding: 10 }}><b style={{ color: "var(--accent)" }}>OMON · Options &amp; volatilité →</b><div className="dim" style={{ fontSize: 11.5, marginTop: 4 }}>Surfaces 3D, flux inhabituel, put/call, gamma, VIX.</div></Link>
+        <Link href="/calendar" className="panel" style={{ padding: 10 }}><b style={{ color: "var(--accent)" }}>ECO · Calendrier économique →</b><div className="dim" style={{ fontSize: 11.5, marginTop: 4 }}>Annonces à venir, consensus, réactions typiques.</div></Link>
+        <Link href="/consensus" className="panel" style={{ padding: 10 }}><b style={{ color: "var(--accent)" }}>ANR · Consensus des analystes →</b><div className="dim" style={{ fontSize: 11.5, marginTop: 4 }}>Recommandations, objectifs, prévu vs réalisé.</div></Link>
+      </div>
 
       <p className="foot-note" style={{ border: "none", paddingLeft: 0 }}>
         Performances : rendements de prix hors dividendes. 1S, 1M et 1A comparent au dernier cours de clôture disponible à la même date calendaire ;

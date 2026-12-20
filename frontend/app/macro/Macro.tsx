@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { api } from "@/lib/api";
 import { num } from "@/lib/pct";
+import Explain from "@/components/Explain";
 import EChart, { ECH, baseAxis } from "@/components/EChart";
 import { alpha } from "@/lib/theme";
 import Sparkline from "@/components/Sparkline";
@@ -115,6 +116,7 @@ function Dashboard({ dash }: { dash: Dash }) {
           </div>
           <Err e={err} />
           {option ? <EChart option={option} height={300} /> : !err && <Loading />}
+          <Explain id="macro-ind"><p>Historique de l&apos;indicateur sélectionné (clique sur une tuile ci-dessous pour en changer). Les <b>zones grisées</b> sont les récessions américaines officielles : regarde comment l&apos;indicateur se comportait juste avant. Ce qui fait bouger les marchés, c&apos;est surtout la <b>tendance</b> et l&apos;écart avec ce qui était attendu (voir le calendrier ECO), plus que le niveau lui-même.</p></Explain>
           <div className="foot-note">{meta.desc} Zones grisées : récessions NBER. Source : {meta.source}.{meta.fetched_at && ` Chargé à ${new Date(meta.fetched_at).toLocaleTimeString("fr-FR")}.`}</div>
         </div>
       )}
@@ -194,7 +196,8 @@ function YieldCurve() {
         <Kpi l="Treasury 10 ans" v={fmtVal({ unit: "%" }, cur.find((p) => p.id === "DGS10")?.value)} sub={`Au ${new Date(c.as_of).toLocaleDateString("fr-FR")} (clôture)`} />
       </div>
       <div className="grid grid-2">
-        <div className="panel"><div className="panel-head">Courbe des taux US (Treasuries, maturité constante)</div>{curveOpt && <EChart option={curveOpt} height={320} />}</div>
+        <div className="panel"><div className="panel-head">Courbe des taux US (Treasuries, maturité constante)</div>{curveOpt && <EChart option={curveOpt} height={320} />}
+          <Explain id="macro-curve"><p>Le taux auquel l&apos;État américain emprunte selon la durée (3 mois à gauche, 30 ans à droite). Normalement la courbe <b>monte</b> : prêter longtemps est plus risqué, donc mieux payé. Si les taux courts dépassent les taux longs (courbe <b>inversée</b>), le marché parie que la Fed devra baisser ses taux, souvent à cause d&apos;un ralentissement à venir. Les pointillés montrent la courbe il y a 1 mois et 1 an.</p></Explain></div>
         <div className="panel scroll-x"><div className="panel-head">Variations par maturité</div>
           <table className="data compact"><thead><tr><th>Maturité</th>{c.curves.map((cv) => <th key={cv.label} className="num">{cv.label}</th>)}<th className="num">Δ 1 mois</th><th className="num">Δ 1 an</th></tr></thead>
             <tbody>{cur.map((p, k) => {
@@ -207,6 +210,7 @@ function YieldCurve() {
         </div>
       </div>
       <div className="panel" style={{ marginTop: 12 }}><div className="panel-head">Pente de la courbe et récessions</div>{spreadOpt && <EChart option={spreadOpt} height={300} />}
+        <Explain id="macro-spread"><p>L&apos;écart entre le taux à 10 ans et le taux à 2 ans (ou 3 mois). <b>Sous la ligne rouge (négatif)</b> = courbe inversée. Observe les zones grisées : presque chaque récession a été précédée d&apos;une inversion. Mais le délai varie beaucoup, et c&apos;est souvent quand la courbe se <b>ré-pentifie</b> (repasse au-dessus de 0) que la récession arrive.</p></Explain>
         <div className="foot-note">Une courbe inversée (écart négatif) a précédé les dernières récessions US, avec un délai très variable (6 à 24 mois) et au moins un faux signal ; ce n'est pas une prévision. Zones grisées : récessions NBER. Source : {c.source}.</div>
       </div>
       {c.errors.length > 0 && <div className="notice err" style={{ marginTop: 12 }}>Séries indisponibles : {c.errors.map((e) => e.id).join(", ")}</div>}
@@ -259,9 +263,11 @@ function CentralBanks({ dash }: { dash: Dash }) {
       <div className="panel" style={{ marginBottom: 12 }}>
         <div className="panel-head">Taux directeurs et inflation <span className="right"><div className="seg">{[5, 10, 15, 25].map((y) => <button key={y} className={y === years ? "on" : ""} onClick={() => setYears(y)}>{y}A</button>)}</div></span></div>
         {ratesOpt ? <EChart option={ratesOpt} height={320} /> : !err && <Loading />}
+        <Explain id="macro-rates"><p>Lignes pleines en escalier : les taux directeurs de la Fed (orange) et de la BCE (bleu). Pointillés : l&apos;inflation qu&apos;elles surveillent. Quand le taux directeur est <b>au-dessus</b> de l&apos;inflation, l&apos;argent coûte cher en termes réels : la politique freine l&apos;économie (et pèse souvent sur les actions de croissance). Quand il est en dessous, elle la stimule.</p></Explain>
         <div className="foot-note">Un taux réel positif signale une politique restrictive ; la Fed raisonne en PCE et la BCE en IPCH, avec une cible de 2 % chacune. Le « taux réel » affiché est un calcul simple (taux directeur − dernière inflation publiée), pas une mesure officielle. La borne haute de la Fed n'existe que depuis décembre 2008.</div>
       </div>
       <div className="panel"><div className="panel-head">Bilan de la Fed (QE / QT)</div>{bsOpt ? <EChart option={bsOpt} height={240} /> : !err && <Loading />}
+        <Explain id="macro-bs"><p>Le total des titres que détient la Fed. Quand il <b>monte</b> (QE, « assouplissement quantitatif »), la Fed crée de la monnaie pour acheter des obligations : plus de liquidités, souvent favorable aux actions et aux cryptos. Quand il <b>baisse</b> (QT), elle retire ces liquidités du système.</p></Explain>
         <div className="foot-note">Série hebdomadaire WALCL (H.4.1). Les décisions de la Banque d'Angleterre et de la Banque du Japon ne sont pas incluses : leurs taux ne sont pas publiés de façon fiable sur les sources gratuites utilisées ici.</div>
       </div>
     </>
@@ -332,9 +338,11 @@ function Relations() {
           </div>
           <div className="grid grid-2">
             <div className="panel"><div className="panel-head">Niveaux (fin de mois)</div>{lvlOpt && <EChart option={lvlOpt} height={280} />}</div>
-            <div className="panel"><div className="panel-head">Corrélation glissante</div>{rollOpt && <EChart option={rollOpt} height={280} />}</div>
+            <div className="panel"><div className="panel-head">Corrélation glissante</div>{rollOpt && <EChart option={rollOpt} height={280} />}
+              <Explain id="macro-roll"><p>La corrélation mesure si A et B bougent ensemble (+1), en sens inverse (−1) ou sans lien (0), sur une fenêtre glissante. Si la courbe change souvent de signe, la relation n&apos;est <b>pas stable</b> : méfiance avant d&apos;en faire une règle.</p></Explain></div>
           </div>
           <div className="panel" style={{ marginTop: 12 }}><div className="panel-head">Variations mensuelles : A ({r.a.unit}) vs B ({r.b.unit})</div>{scatOpt && <EChart option={scatOpt} height={300} />}
+            <Explain id="macro-scat"><p>Chaque point est un mois : sa variation de A (horizontal) et de B (vertical). La droite orange résume la tendance (bêta). Un nuage très dispersé autour de la droite veut dire que A n&apos;explique qu&apos;une petite partie des mouvements de B.</p></Explain>
             <div className="foot-note">{r.caveat} Sources : A = {r.a.source}, B = {r.b.source}. Les cours Yahoo des contrats à terme (or, pétrole) sont des contrats glissants : les changements d'échéance ajoutent du bruit.</div>
           </div>
         </>

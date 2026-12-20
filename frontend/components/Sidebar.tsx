@@ -8,11 +8,14 @@ const NAV: { group: string; items: NavItem[] }[] = [
     { href: "/", key: "F1", label: "Market Overview" },
     { href: "/watchlists", key: "F2", label: "Watchlists" },
     { href: "/chart", key: "F3", label: "Advanced Charting" },
+    { href: "/options", key: "OMON", label: "Options & volatilité" },
   ]},
   { group: "Analyse", items: [
     { href: "/fundamentals", key: "F4", label: "Fondamentaux" },
+    { href: "/consensus", key: "ANR", label: "Consensus analystes" },
     { href: "/portfolio", key: "F5", label: "Portefeuilles" },
     { href: "/macro", key: "F6", label: "Macroéconomie" },
+    { href: "/calendar", key: "ECO", label: "Calendrier éco" },
   ]},
   { group: "Intelligence", items: [
     { href: "/news", key: "F7", label: "News" },

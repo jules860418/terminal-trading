@@ -1,4 +1,5 @@
 "use client";
+import Explain from "@/components/Explain";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import dynamic from "next/dynamic";
@@ -152,6 +153,17 @@ export default function ChartWorkspace() {
               </div>
             ))}
           </div>
+          <Explain id="chart-ind" title="Comment lire le graphique">
+            <p><b>Bougies</b> : corps vert = clôture au-dessus de l&apos;ouverture, rouge = en dessous ; les mèches montrent le plus haut et le plus bas.</p>
+            <ul>
+              <li><b>Moyennes mobiles (SMA/EMA)</b> : prix moyen sur N séances. Cours au-dessus de la moyenne 200 = tendance de fond haussière.</li>
+              <li><b>RSI</b> : au-dessus de 70 le titre a beaucoup monté (« surachat »), sous 30 il a beaucoup baissé (« survente »).</li>
+              <li><b>MACD</b> : quand la ligne MACD croise sa ligne de signal vers le haut, l&apos;élan devient haussier.</li>
+              <li><b>Bollinger</b> : enveloppe à ±2 écarts-types ; des bandes qui se resserrent annoncent souvent un mouvement fort.</li>
+              <li><b>Supports / résistances</b> : niveaux où le cours a rebondi plusieurs fois.</li>
+            </ul>
+            <p className="dim">Ces signaux décrivent le passé ; aucun ne prédit le futur à coup sûr.</p>
+          </Explain>
         </section>
 
         {data && stats && (

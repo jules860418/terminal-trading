@@ -1,19 +1,20 @@
 /** Thèmes d'interface : les couleurs vivent dans globals.css (variables CSS), les graphiques les relisent ici. */
 export const THEMES = [
+  { id: "bloomberg", label: "Bloomberg (noir & orange)" },
   { id: "graphite", label: "Graphite (sombre épuré)" },
   { id: "clair", label: "Clair" },
   { id: "minuit", label: "Minuit (bleu nuit)" },
   { id: "terminal", label: "Terminal ambre (ancien)" },
 ] as const;
 export const THEME_KEY = "tt.theme";
-export const DEFAULT_THEME = "graphite";
+export const DEFAULT_THEME = "bloomberg";
 
-// Valeurs de secours (rendu serveur, avant que le CSS soit disponible) : thème Graphite.
+// Valeurs de secours (rendu serveur, avant que le CSS soit disponible) : thème Bloomberg.
 const FALLBACK: Record<string, string> = {
-  "--bg": "#0b0d10", "--panel": "#111418", "--panel-2": "#181c22", "--line": "#1e232a", "--line-2": "#2a3038",
-  "--text": "#e7e9ec", "--text-2": "#9aa3ae", "--text-3": "#666f7a", "--accent": "#7c8cff", "--accent-2": "#4fb3ff",
-  "--up": "#2fbf71", "--down": "#ef5a5a", "--c-violet": "#b48cff", "--c-teal": "#3cc8c8", "--c-pink": "#ec74b5",
-  "--c-yellow": "#f2c94c", "--c-contrast": "#e7e9ec", "--c-bb": "#6b7a90", "--c-fib": "#a88a4a", "--chart-grid": "#161a20",
+  "--bg": "#000000", "--panel": "#070707", "--panel-2": "#121212", "--line": "#232323", "--line-2": "#3a3a3a",
+  "--text": "#f2f2f2", "--text-2": "#f5a43a", "--text-3": "#8f7a5c", "--accent": "#ff9e1b", "--accent-2": "#39a9ff",
+  "--up": "#2ee66b", "--down": "#ff3b30", "--c-violet": "#c07bff", "--c-teal": "#22d3c5", "--c-pink": "#ff5fa2",
+  "--c-yellow": "#ffe14d", "--c-contrast": "#ffffff", "--c-bb": "#6b6b6b", "--c-fib": "#b38b3c", "--chart-grid": "#161616",
   "--mono": "Consolas, monospace", "--sans": "Segoe UI, sans-serif",
 };
 
