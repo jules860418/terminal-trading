@@ -1,0 +1,21 @@
+# Déploiement Render (offre gratuite) : Render lit ce fichier et construit le Dockerfile.
+services:
+  - type: web
+    name: terminal-trading
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_PASSWORD   # mot de passe demandé à l'ouverture du site
+        sync: false
+      - key: APP_USER
+        value: jules
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: FRED_API_KEY
+        sync: false
+      - key: SEC_USER_AGENT
+        sync: false
+      - key: ANTHROPIC_MODEL
+        value: claude-opus-5-5
